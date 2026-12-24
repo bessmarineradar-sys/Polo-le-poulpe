@@ -1,0 +1,43 @@
+.page{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#111d3a 0%,#182c65 28%,#1c4492 55%,#1476bf 82%,#1194da 100%);background-size:100% 160%;animation:oceanDepth 14s ease-in-out infinite alternate;color:#fff;min-height:100vh;overflow-x:hidden}
+.page *{box-sizing:border-box}
+@keyframes oceanDepth{from{background-position:50% 0%}to{background-position:50% 55%}}
+.ocean{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ocean:before{content:"";position:absolute;inset:-20% -10%;background:repeating-linear-gradient(105deg,transparent 0 90px,rgba(170,225,255,.055) 110px 145px,transparent 175px 260px);animation:lightRays 11s ease-in-out infinite alternate}
+.ocean:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:150px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 20% 0%,rgba(140,220,255,.20),transparent 55%),radial-gradient(ellipse at 75% 0%,rgba(140,220,255,.16),transparent 55%);animation:waveSway 7s ease-in-out infinite alternate}
+@keyframes lightRays{from{transform:translateX(-2%) rotate(-1deg);opacity:.65}to{transform:translateX(2%) rotate(1deg);opacity:1}}
+@keyframes waveSway{from{transform:translateX(-18px) translateY(8px)}to{transform:translateX(18px) translateY(-6px)}}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;border:1px solid rgba(210,240,255,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(170,225,255,.12) 45%,rgba(120,200,255,.05));animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}12%{opacity:.75}50%{transform:translateY(-55vh) translateX(14px) scale(1)}100%{transform:translateY(-112vh) translateX(-12px) scale(1.08);opacity:0}}
+.poloSwim{position:absolute;top:8%;left:-140px;width:112px;opacity:.96;filter:drop-shadow(0 10px 18px rgba(0,20,60,.35));animation:swimAcross 38s ease-in-out -4s infinite}
+@keyframes swimAcross{0%{transform:translateX(0) translateY(0) rotate(-4deg)}22%{transform:translateX(30vw) translateY(42px) rotate(3deg)}44%{transform:translateX(62vw) translateY(-8px) rotate(-3deg)}50%{transform:translateX(calc(100vw + 40px)) translateY(18px) scaleX(-1) rotate(3deg)}72%{transform:translateX(58vw) translateY(48px) scaleX(-1) rotate(-3deg)}94%{transform:translateX(8vw) translateY(6px) scaleX(-1) rotate(2deg)}100%{transform:translateX(0) translateY(0) rotate(-4deg)}}
+.poloBody{display:block;width:100%;height:auto;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 45%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03,.97)}}
+.main{position:relative;z-index:1;max-width:680px;margin:0 auto;min-height:100vh;padding:34px 52px 42px;text-align:center;background:rgba(24,39,78,.38);border-left:1px solid rgba(180,210,245,.28);border-right:1px solid rgba(180,210,245,.28);box-shadow:0 0 45px rgba(5,20,55,.28);backdrop-filter:blur(1px)}
+.badge{display:inline-block;margin-top:18px;background:rgba(17,29,58,.55);color:#bfe5ff;border:1px solid rgba(160,205,245,.45);font-weight:800;border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:.04em}
+.main h1{margin:0;font-size:48px;line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.slogan{color:#c7dcf7;margin:14px 0 0;font-size:18px}
+.card{padding:38px 0 0;text-align:left}
+.card label{display:block;font-weight:500;font-size:17px;margin:25px 0 9px;color:#f4f8ff}
+.card label:first-child{margin-top:0}
+.card input[type=text],.card select{width:100%;height:58px;padding:0 18px;border-radius:14px;border:1px solid rgba(190,220,250,.42);background:rgba(145,180,230,.30);font-size:17px;color:#fff;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.card input[type=text]::placeholder{color:#8fc7ef;opacity:1}
+.card select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#d9ecff 50%),linear-gradient(135deg,#d9ecff 50%,transparent 50%);background-position:calc(100% - 22px) 25px,calc(100% - 16px) 25px;background-size:6px 6px;background-repeat:no-repeat}
+.card select option{color:#14264f}
+.card .check{display:flex;gap:10px;align-items:center;margin:24px 0 22px;font-weight:500}
+.check input{width:20px;height:20px;accent-color:#fff}
+.go{width:100%;height:64px;border:0;border-radius:999px;background:#5b63df;color:#8fd3f5;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(35,45,150,.30)}
+.go:disabled{opacity:.88;cursor:not-allowed}
+.go:focus-visible,.card input:focus-visible,.card select:focus-visible,.details summary:focus-visible{outline:3px solid #aee2ff;outline-offset:2px}
+.outcome{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.outcome button{width:auto;height:auto;padding:9px 14px;font-size:14px;background:rgba(145,180,230,.35);color:#fff;border:1px solid rgba(190,220,250,.5);border-radius:999px;cursor:pointer}
+.outcome button:disabled{opacity:.55;cursor:not-allowed}
+.panel{background:rgba(17,29,58,.48);border:1px solid rgba(170,210,250,.35);border-radius:16px;padding:16px;margin-top:12px;text-align:left}
+.bar{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:5px 0 12px}
+.bar i{display:block;height:100%;background:#67c7f7}
+.small{font-size:13px;opacity:.9;line-height:1.45}
+.warn{color:#aee2ff;font-weight:800}
+.details{margin-top:18px;text-align:left;background:rgba(17,29,58,.42);border:1px solid rgba(170,210,250,.30);border-radius:14px;padding:12px 14px}
+.details summary{cursor:pointer;font-weight:800}
+.details li{margin:7px 0;line-height:1.4}
+@media(max-width:640px){.main{padding:30px 24px 38px;border:0}.main h1{font-size:40px}.card{padding-top:32px}.poloSwim{width:82px;top:6%}}
+@media(prefers-reduced-motion:reduce){.page,.ocean:before,.ocean:after,.bubble,.poloSwim,.poloBody{animation:none!important}.bubble{display:none}.poloSwim{left:12px}}
